@@ -977,5 +977,18 @@ window.attView=function(){var h=av();return canEdit()&&isInsp(AD)?'<div class="c
 render();
 })();
 </script>
+<style>
+@media screen and (min-width:1100px){.w{max-width:1400px;padding:16px 28px}body:not(:has(.lpage)) .w{zoom:1.1}}
+@media screen and (min-width:1100px){#v .sc svg{max-height:440px}}
+@media screen and (min-width:1600px){.w{max-width:1600px}body:not(:has(.lpage)) .w{zoom:1.2}}
+@media screen and (max-width:600px){
+.w{padding:8px}
+#tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;gap:6px;padding-bottom:6px}
+#tabs>*{flex:0 0 auto;white-space:nowrap;min-height:40px}
+#v .c{overflow-x:auto}
+#v input,#v select,#v textarea{font-size:16px;max-width:100%}
+#v .btn{min-height:40px}
+}
+</style>
 </body>
 </html>
