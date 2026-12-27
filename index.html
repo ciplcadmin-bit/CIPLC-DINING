@@ -134,7 +134,7 @@ th{background:linear-gradient(135deg,#7c5cff,#a78bfa)}
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="ci-icon-192.png">
 <link rel="apple-touch-icon" href="ci-icon-192.png">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#0d0d0d">
 </head>
 <body>
 <div class="w">
@@ -1000,7 +1000,7 @@ render();
 </style>
 <script>
 (function(){
-if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)return;
+if(matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches||navigator.standalone)return;
 var ev=null,b=document.createElement('button');b.id='inst';b.textContent='অ্যাপ ইনস্টল করুন';
 addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e});
 b.onclick=function(){if(ev){ev.prompt();ev=null}else alert('Android Chrome: ⋮ মেনু → Install app / Add to Home screen\\niPhone Safari: Share → Add to Home Screen')};
