@@ -131,6 +131,10 @@ th{background:linear-gradient(135deg,#7c5cff,#a78bfa)}
 @media (max-width:860px){.lcols{grid-template-columns:1fr;padding:56px 18px 64px;gap:18px}.lh1{font-size:30px;margin-top:8px}.lh2{font-size:21px}.lp,.ltags{display:none}.lshade{background:rgba(8,8,8,.7)}}
 @media print{:root:not([data-theme="light"]):not([data-x]){--bg:#fff;--card:#fff;--tx:#000;--mu:#444;--br:#999}@page{size:landscape;margin:0}.tabs,.noprint,#hd,#ft{display:none!important}body.ps #v>:not(.sumbox),body.ps h1{display:none!important}body{background:#fff;color:#000}.c{border:0;padding:0;margin-bottom:10px}table{min-width:0!important;font-size:11px}th,td{padding:3px 4px}.sc{overflow:visible}body{background:#fff!important}.c,.st4>div,.hb,.hbox,.bdg,.ib,.it{background:#fff!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.st4 strong{color:#000}.billdoc{padding:0;border-radius:0}.billdoc input{border:0!important;background:transparent!important;padding:0;-webkit-appearance:none;appearance:none}.billdoc table{min-width:0!important;font-size:12.5px}body.pb #v>:not(.billdocwrap){display:none!important}body.py #v>:not(.yrwrap){display:none!important}.yrwrap .pbr{break-before:page;page-break-before:always;padding-top:18mm!important}body.pa #v>:not(.attdocwrap){display:none!important}body.pa .attdocwrap{display:block!important;border:0;padding:0}.attdoc{min-height:0!important}.attdoc table{font-size:9px;min-width:0!important;table-layout:fixed;width:100%}.attdoc th,.attdoc td{padding:2px 1px;text-align:center}.attdoc td.l{text-align:left;padding-left:3px}.attdoc .we{background:#e2e2e2!important}.attdoc img.blogo{height:34px}.yrwrap table{font-size:10px;table-layout:fixed;width:100%!important;min-width:0!important;word-break:break-word}.yrwrap svg{min-width:0!important;width:100%!important;height:auto}.yrwrap .c{overflow:visible}.yrwrap th,.yrwrap td{padding:2px 3px}.yrwrap .st4{grid-template-columns:repeat(4,1fr)}.w{padding:18mm 15mm!important;min-height:0!important;max-width:none!important}body{min-height:0!important}.billdocwrap,.billdoc{min-width:0;max-width:100%}.billdoc{display:flex;flex-direction:column;min-height:240mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}.billdoc table{width:100%;table-layout:fixed}.billdoc input.pi{display:none!important}.billdoc .pv{display:block!important}.bs{margin-top:auto;padding-top:60px}}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ci-icon-192.png">
+<link rel="apple-touch-icon" href="ci-icon-192.png">
+<meta name="theme-color" content="#ffffff">
 </head>
 <body>
 <div class="w">
@@ -990,5 +994,19 @@ render();
 #v .btn{min-height:40px}
 }
 </style>
+<style>
+#inst{position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:50;font:inherit;font-weight:700;border:0;border-radius:24px;padding:10px 18px;background:#15803d;color:#fff;cursor:pointer}
+@media print{#inst{display:none}}
+</style>
+<script>
+(function(){
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)return;
+var ev=null,b=document.createElement('button');b.id='inst';b.textContent='অ্যাপ ইনস্টল করুন';
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e});
+b.onclick=function(){if(ev){ev.prompt();ev=null}else alert('Android Chrome: ⋮ মেনু → Install app / Add to Home screen\\niPhone Safari: Share → Add to Home Screen')};
+addEventListener('appinstalled',function(){b.remove()});
+document.body.appendChild(b);
+})();
+</script>
 </body>
 </html>
